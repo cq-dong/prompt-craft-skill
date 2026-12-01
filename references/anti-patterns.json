@@ -1,0 +1,175 @@
+{
+  "name": "prompt-craft anti-patterns",
+  "version": "1.0",
+  "count": 24,
+  "families": [
+    {
+      "family": "UNDERSPECIFIED_DELIVERABLE",
+      "description": "The request names a topic without specifying the concrete artifact or finish line.",
+      "patterns": [
+        {
+          "id": 1,
+          "name": "no_deliverable",
+          "signal": "Asks about a topic without naming the output artifact (script, table, PR, spec, markdown).",
+          "fix": "Name the exact deliverable and output location."
+        },
+        {
+          "id": 2,
+          "name": "no_audience",
+          "signal": "Requests writing or presentation without saying who will read or operate it.",
+          "fix": "Specify reader role and background level."
+        },
+        {
+          "id": 3,
+          "name": "no_size_or_budget",
+          "signal": "No length, item count, latency, or scope cap.",
+          "fix": "Set a clear boundary such as item count, word budget, or target runtime."
+        },
+        {
+          "id": 4,
+          "name": "no_acceptance_criteria",
+          "signal": "No objective check for when the work counts as done.",
+          "fix": "Add verifiable checks: passing tests, schema validation, or visible UI behavior."
+        },
+        {
+          "id": 5,
+          "name": "hedging_language",
+          "signal": "Uses vague hedges like '大概', '随便', 'something like', 'maybe', 'or whatever'.",
+          "fix": "Commit to one concrete default and note that it can be adjusted later."
+        },
+        {
+          "id": 6,
+          "name": "unfocused_improve",
+          "signal": "Says '优化一下 / make it better' without identifying the current defect.",
+          "fix": "Name the symptom or metric to improve (speed, readability, layout, error handling)."
+        }
+      ]
+    },
+    {
+      "family": "HIDDEN_CONSTRAINTS",
+      "description": "Hard requirements are omitted up front and only emerge after wasted turns.",
+      "patterns": [
+        {
+          "id": 7,
+          "name": "missing_stack_or_runtime",
+          "signal": "Code or tool task leaves language, framework, or OS unspecified when it matters.",
+          "fix": "State runtime, dependencies allowed, and target platform."
+        },
+        {
+          "id": 8,
+          "name": "missing_non_goals",
+          "signal": "Leaves untouched files, forbidden actions, or out-of-scope modules unstated.",
+          "fix": "Add a short 'Do not change / Out of scope' line."
+        },
+        {
+          "id": 9,
+          "name": "missing_privacy_or_safety_boundary",
+          "signal": "Touches local data, keys, production DBs, or external APIs without safety rules.",
+          "fix": "Explicitly state local-only, read-only, or redaction requirements."
+        },
+        {
+          "id": 10,
+          "name": "missing_style_anchor",
+          "signal": "Tone or structure matters (boss report, academic paper, UI aesthetic) with no anchor.",
+          "fix": "Reference an existing example file or provide 2–3 lines of target style."
+        },
+        {
+          "id": 11,
+          "name": "missing_compatibility_rule",
+          "signal": "Changes existing code or schema without stating backwards-compatibility expectations.",
+          "fix": "Specify whether existing configs, DB tables, or callers must keep working."
+        },
+        {
+          "id": 12,
+          "name": "missing_deadline_or_priority",
+          "signal": "Multi-part request does not say which deliverable matters first.",
+          "fix": "Order deliverables by priority or specify an MVP cut."
+        }
+      ]
+    },
+    {
+      "family": "SCOPE_AND_ARCHITECTURE_DRIFT",
+      "description": "Ambiguous scope causes overbuilding, fused jobs, or premature coding.",
+      "patterns": [
+        {
+          "id": 13,
+          "name": "fused_unrelated_tasks",
+          "signal": "Packs multiple independent jobs into one sentence without sequencing.",
+          "fix": "Split into numbered deliverables with explicit order and dependencies."
+        },
+        {
+          "id": 14,
+          "name": "coding_before_tradeoffs",
+          "signal": "Asks to build a non-trivial system where 2–3 architectural paths exist without choosing one.",
+          "fix": "Compare 2–3 concrete approaches with tradeoffs first, then lock one."
+        },
+        {
+          "id": 15,
+          "name": "solution_disguised_as_problem",
+          "signal": "Prescribes a fragile workaround without explaining the underlying goal.",
+          "fix": "State the actual outcome required alongside the preferred mechanism."
+        },
+        {
+          "id": 16,
+          "name": "open_verdict_fishing",
+          "signal": "Ends with '你怎么看 / thoughts?' without specifying what decision needs to be made.",
+          "fix": "Ask for a concrete recommendation and the tradeoffs behind it."
+        },
+        {
+          "id": 17,
+          "name": "unbounded_research",
+          "signal": "Asks to '调研一下全部' with no evaluation criteria or comparison table.",
+          "fix": "Define comparison axes (stars, maintenance, license, commercial risk, fit)."
+        },
+        {
+          "id": 18,
+          "name": "silent_contradiction",
+          "signal": "New instruction conflicts with an earlier preference or project convention.",
+          "fix": "Surface the conflict explicitly and confirm whether to override."
+        }
+      ]
+    },
+    {
+      "family": "CONTEXT_AND_PROMPT_BLOAT",
+      "description": "Extra tokens and repeated explanations degrade attention and waste turns.",
+      "patterns": [
+        {
+          "id": 19,
+          "name": "re_explaining_rules",
+          "signal": "Repeats standing preferences every turn instead of locking them.",
+          "fix": "Save durable preferences into decisions.md once."
+        },
+        {
+          "id": 20,
+          "name": "whole_file_dump",
+          "signal": "Pastes huge logs or whole files when only one error block or function matters.",
+          "fix": "Reference exact file paths and line ranges; include only the failing excerpt."
+        },
+        {
+          "id": 21,
+          "name": "corporate_padding",
+          "signal": "Adds long persona fluff ('你是一位拥有20年经验的世界顶级...') instead of constraints.",
+          "fix": "Replace persona fluff with concrete rules, domain facts, and acceptance tests."
+        },
+        {
+          "id": 22,
+          "name": "drip_feeding_questions",
+          "signal": "Clarifies one tiny detail per turn across 5 back-and-forth turns.",
+          "fix": "Batch 1–3 high-leverage questions into one round with proposed defaults."
+        },
+        {
+          "id": 23,
+          "name": "missing_repro_steps",
+          "signal": "Bug report says '报错了 / 不行' without command, expected output, and actual output.",
+          "fix": "Include exact command, environment, expected behavior, and observed error."
+        },
+        {
+          "id": 24,
+          "name": "unverified_completion",
+          "signal": "Prompt asks for implementation without specifying how the agent must verify it.",
+          "fix": "Require fresh command execution, tests, or rendered preview checks before finishing."
+        }
+      ]
+    }
+  ]
+}
