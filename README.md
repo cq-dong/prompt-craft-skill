@@ -70,8 +70,10 @@ python3 -m unittest discover -s tests -v
 
 ## 关联项目
 
-- [wechat-sync-kit](https://github.com/cq-dong/wechat-sync-kit)：本地微信数据增量采集、语音导出与项目信号提取工具包
-- [claude-command-board](https://github.com/cq-dong/claude-command-board)：面向 Claude Code 的全局项目追踪与任务管理看板
+- [wechat-sync-kit](https://github.com/cq-dong/wechat-sync-kit)：本地微信数据增量采集、讨论总结与事件追踪、语音导出工具包（MCP + CLI + Skill）
+- [claude-command-board](https://github.com/cq-dong/claude-command-board)：面向 Claude Code 的全局项目进展看板与微信联动总控台（Web + CLI + Skill）
+
+三者配套安装与端到端实测指南见 `claude-command-board` 仓库中的 [DELIVERY.md](https://github.com/cq-dong/claude-command-board/blob/main/DELIVERY.md)。
 
 ## License
 
